@@ -11,6 +11,10 @@ app.get('/__test', (req, res) => {
   res.json({ ok: true });
 });
 
+app.get('/health', (req, res) => {
+  res.send('Backend is alive');
+});
+
 
 // Middleware
 app.use(cors({
