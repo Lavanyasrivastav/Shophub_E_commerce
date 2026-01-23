@@ -76,7 +76,7 @@ const ProductCard = ({ product, isRecommended = false }) => {
           </div>
 
           <div className="mt-auto">
-            <p className="text-2xl font-bold">${product.price}</p>
+            <p className="text-2xl font-bold">₹{product.price}</p>
             <button
               onClick={handleAddToCart}
               disabled={product.stock === 0}
