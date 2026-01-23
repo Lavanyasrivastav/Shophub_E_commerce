@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://shophub-backend-168v.onrender.com/api'
+  baseURL: 'https://shophub-e-commerce-lfqo.onrender.com/api'
 , // Backend base URL
   headers: {
     'Content-Type': 'application/json'
