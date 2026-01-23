@@ -7,6 +7,10 @@ const dotenv = require('dotenv');
 dotenv.config();
 
 const app = express();
+app.get('/__test', (req, res) => {
+  res.json({ ok: true });
+});
+
 
 // Middleware
 app.use(cors({
