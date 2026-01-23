@@ -17,6 +17,8 @@ app.use(express.urlencoded({ extended: true }));
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB Connected'))
   .catch(err => console.log(err));
+  // const connectDB = require(./config/db)
+  //connectDB()
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
