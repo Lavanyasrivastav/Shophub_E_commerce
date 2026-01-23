@@ -2,14 +2,15 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://shophub-e-commerce-lfqo.onrender.com/api'
-, // Backend base URL
+  baseURL: 'https://shophub-e-commerce-lfqo.onrender.com/api',
   headers: {
-    'Content-Type': 'application/json'
-  }
+    'Content-Type': 'application/json',
+  },
 });
 
-// Add request interceptor to include token
+/* =======================
+   REQUEST INTERCEPTOR
+======================= */
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -18,12 +19,12 @@ api.interceptors.request.use(
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
-// Add response interceptor to handle errors
+/* =======================
+   RESPONSE INTERCEPTOR
+======================= */
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -35,12 +36,12 @@ api.interceptors.response.use(
   }
 );
 
-
-// RECOMMENDATION API
-
+/* =======================
+   RECOMMENDATION API
+======================= */
 export const getRecommendations = async () => {
-  const response = await api.get('/users/recommendations');
-  return response.data;
+  const { data } = await api.get('/users/recommendations');
+  return data;
 };
 
 export default api;
