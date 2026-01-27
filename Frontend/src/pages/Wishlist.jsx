@@ -46,7 +46,7 @@ const Wishlist = () => {
           {wishlist.map((product) => (
             <div key={product._id} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden hover:shadow-lg transition-all">
               {/* Product Image */}
-              <Link to={`/product/${product._id}`} className="block">
+              <Link to={`/product/₹{product._id}`} className="block">
                 <div className="relative bg-gray-50 dark:bg-gray-700">
                   <img
                     src={product.image}
@@ -68,7 +68,7 @@ const Wishlist = () => {
                 </div>
                 
                 <Link 
-                  to={`/product/${product._id}`}
+                  to={`/product/₹{product._id}`}
                   className="text-base font-semibold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 mb-2 block line-clamp-2 min-h-[48px]"
                 >
                   {product.name}
@@ -77,10 +77,10 @@ const Wishlist = () => {
                 {/* Price */}
                 <div className="flex items-baseline mb-4">
                   <span className="text-2xl font-bold text-gray-900 dark:text-white">
-                    ${product.price}
+                    ₹{product.price}
                   </span>
                   <span className="text-sm text-gray-500 dark:text-gray-400 ml-2 line-through">
-                    ${(product.price * 1.2).toFixed(2)}
+                    ₹{(product.price * 1.2).toFixed(2)}
                   </span>
                 </div>
 

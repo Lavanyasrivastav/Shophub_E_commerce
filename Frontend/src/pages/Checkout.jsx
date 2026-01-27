@@ -190,7 +190,7 @@ const Checkout = () => {
                         <p className="text-sm font-semibold line-clamp-2 text-gray-900 dark:text-white">{item.product.name}</p>
                         <p className="text-sm text-gray-600 dark:text-gray-400">Qty: {item.quantity}</p>
                       </div>
-                      <p className="font-semibold text-gray-900 dark:text-white">${(item.product.price * item.quantity).toFixed(2)}</p>
+                      <p className="font-semibold text-gray-900 dark:text-white">₹{(item.product.price * item.quantity).toFixed(2)}</p>
                     </div>
                   ))}
                 </div>
@@ -201,7 +201,7 @@ const Checkout = () => {
                 <div className="space-y-2 mb-6">
                   <div className="flex justify-between text-gray-600 dark:text-gray-400">
                     <span>Subtotal</span>
-                    <span className="font-semibold text-gray-900 dark:text-white">${cartTotal.toFixed(2)}</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">₹{cartTotal.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-gray-600 dark:text-gray-400">
                     <span>Shipping</span>
@@ -209,12 +209,12 @@ const Checkout = () => {
                   </div>
                   <div className="flex justify-between text-gray-600 dark:text-gray-400">
                     <span>Tax (10%)</span>
-                    <span className="font-semibold text-gray-900 dark:text-white">${(cartTotal * 0.1).toFixed(2)}</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">₹{(cartTotal * 0.1).toFixed(2)}</span>
                   </div>
                   <hr className="my-3 border-gray-200 dark:border-gray-700" />
                   <div className="flex justify-between text-xl font-bold">
                     <span className="text-gray-900 dark:text-white">Total</span>
-                    <span className="text-primary-600 dark:text-primary-400">${(cartTotal * 1.1).toFixed(2)}</span>
+                    <span className="text-primary-600 dark:text-primary-400">₹{(cartTotal * 1.1).toFixed(2)}</span>
                   </div>
                 </div>
 

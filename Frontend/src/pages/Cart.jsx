@@ -44,7 +44,7 @@ const Cart = () => {
               <div key={item._id} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 transition-colors">
                 <div className="flex gap-6">
                   {/* Product Image */}
-                  <Link to={`/product/${item.product._id}`} className="flex-shrink-0">
+                  <Link to={`/product/₹{item.product._id}`} className="flex-shrink-0">
                     <img
                       src={item.product.image}
                       alt={item.product.name}
@@ -55,7 +55,7 @@ const Cart = () => {
                   {/* Product Details */}
                   <div className="flex-1">
                     <Link 
-                      to={`/product/${item.product._id}`}
+                      to={`/product/₹{item.product._id}`}
                       className="text-lg font-semibold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 mb-2 block"
                     >
                       {item.product.name}
@@ -65,10 +65,10 @@ const Cart = () => {
                     {/* Price */}
                     <div className="flex items-baseline mb-4">
                       <span className="text-2xl font-bold text-gray-900 dark:text-white">
-                        ${item.product.price}
+                        ₹{item.product.price}
                       </span>
                       <span className="text-sm text-gray-500 dark:text-gray-400 ml-2 line-through">
-                        ${(item.product.price * 1.2).toFixed(2)}
+                        ₹{(item.product.price * 1.2).toFixed(2)}
                       </span>
                     </div>
 
@@ -104,7 +104,7 @@ const Cart = () => {
                   {/* Item Total */}
                   <div className="text-right">
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                      ${(item.product.price * item.quantity).toFixed(2)}
+                      ₹{(item.product.price * item.quantity).toFixed(2)}
                     </p>
                   </div>
                 </div>
@@ -120,7 +120,7 @@ const Cart = () => {
               <div className="space-y-3 mb-6">
                 <div className="flex justify-between text-gray-600 dark:text-gray-400">
                   <span>Subtotal ({cart.reduce((sum, item) => sum + item.quantity, 0)} items)</span>
-                  <span className="font-semibold text-gray-900 dark:text-white">${cartTotal.toFixed(2)}</span>
+                  <span className="font-semibold text-gray-900 dark:text-white">₹{cartTotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-gray-600 dark:text-gray-400">
                   <span>Shipping</span>
@@ -128,14 +128,14 @@ const Cart = () => {
                 </div>
                 <div className="flex justify-between text-gray-600 dark:text-gray-400">
                   <span>Tax (10%)</span>
-                  <span className="font-semibold text-gray-900 dark:text-white">${(cartTotal * 0.1).toFixed(2)}</span>
+                  <span className="font-semibold text-gray-900 dark:text-white">₹{(cartTotal * 0.1).toFixed(2)}</span>
                 </div>
                 
                 <hr className="my-4 border-gray-200 dark:border-gray-700" />
                 
                 <div className="flex justify-between text-xl font-bold">
                   <span className="text-gray-900 dark:text-white">Total</span>
-                  <span className="text-primary-600 dark:text-primary-400">${(cartTotal * 1.1).toFixed(2)}</span>
+                  <span className="text-primary-600 dark:text-primary-400">₹{(cartTotal * 1.1).toFixed(2)}</span>
                 </div>
               </div>
               
@@ -156,7 +156,7 @@ const Cart = () => {
               {/* Savings Badge */}
               <div className="mt-6 bg-green-50 dark:bg-green-900 border border-green-200 dark:border-green-700 rounded-lg p-4 transition-colors">
                 <p className="text-green-700 dark:text-green-300 font-semibold text-center">
-                  You're saving ${(cartTotal * 0.2).toFixed(2)} on this order!
+                  You're saving ₹{(cartTotal * 0.2).toFixed(2)} on this order!
                 </p>
               </div>
             </div>

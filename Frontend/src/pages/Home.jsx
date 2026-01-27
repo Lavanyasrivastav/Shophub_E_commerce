@@ -152,19 +152,33 @@ const Home = () => {
   return (
     <div className="bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-primary-600 to-secondary-500 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 flex items-center gap-6">
-          <img
-            src="/images/logo.png"
-            alt="ShopHub"
-            className="h-16 w-16 rounded-full"
-          />
-          <div>
-            <h1 className="text-4xl font-bold">Welcome to ShopHub</h1>
-            <p className="text-lg">Discover amazing products at great prices</p>
-          </div>
-        </div>
-      </div>
+<div className="relative overflow-hidden bg-gradient-to-r from-primary-600 via-indigo-600 to-secondary-500 text-white py-16">
+  
+  {/* Animated gradient overlay */}
+  <div className="absolute inset-0 bg-[length:400%_400%] animate-gradient opacity-30"></div>
+
+  <div className="relative max-w-7xl mx-auto px-4 flex items-center gap-6 animate-fade-in">
+    
+    {/* Logo */}
+    <img
+      src="/images/logo.png"
+      alt="ShopHub"
+      className="h-16 w-16 rounded-full animate-float shadow-lg"
+    />
+
+    {/* Text */}
+    <div>
+      <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight drop-shadow-lg">
+        Welcome to <span className="text-yellow-300">ShopHub</span>
+      </h1>
+
+      <p className="mt-2 text-lg md:text-xl text-white/90 font-medium">
+        Discover amazing products at great prices
+      </p>
+    </div>
+  </div>
+</div>
+
 
       <div className="max-w-7xl mx-auto px-4 py-8 flex gap-6">
         {/* Filters */}

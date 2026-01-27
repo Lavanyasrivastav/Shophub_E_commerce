@@ -1,6 +1,9 @@
 // frontend/src/App.jsx
 import { Routes, Route } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
+import AdminRoute from "./components/AdminRoute";
+import AdminProducts from "./pages/admin/AdminProducts";
+import AdminProductForm from "./pages/admin/AdminProductForm";
 
 import Navbar from "./components/Navbar";
 import PrivateRoute from "./components/ProtectedRoute";
@@ -66,7 +69,32 @@ function App() {
               </PrivateRoute>
             }
           />
+          <Route
+  path="/admin/products"
+  element={
+    <AdminRoute>
+      <AdminProducts />
+    </AdminRoute>
+  }
+/>
 
+<Route
+  path="/admin/products/new"
+  element={
+    <AdminRoute>
+      <AdminProductForm />
+    </AdminRoute>
+  }
+/>
+
+<Route
+  path="/admin/products/:id"
+  element={
+    <AdminRoute>
+      <AdminProductForm />
+    </AdminRoute>
+  }
+/>
           <Route
             path="/checkout"
             element={
