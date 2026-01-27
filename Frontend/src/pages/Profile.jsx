@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Package, User, MapPin } from 'lucide-react';
 import api from '../services/api';
+import Loader from "../components/Loader";
+
 
 const Profile = () => {
   const { user } = useAuth();
@@ -48,13 +50,9 @@ const Profile = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center min-h-screen bg-gray-50 dark:bg-gray-900">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-primary-600"></div>
-      </div>
-    );
-  }
+if(loading){
+  <Loader/>
+}
 
   return (
     <div className="bg-gray-50 dark:bg-gray-900 min-h-screen py-8 transition-colors">

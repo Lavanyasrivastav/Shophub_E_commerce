@@ -5,6 +5,9 @@ import ProductCard from '../components/ProductCard';
 import Pagination from '../components/Pagination';
 import { Filter, X } from 'lucide-react';
 import api, { getRecommendations } from '../services/api';
+import Loader from "../components/Loader";
+import toast from "react-hot-toast";
+
 
 const Home = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -213,7 +216,7 @@ const Home = () => {
         {/* Main Content */}
         <div className="flex-1">
           {loading ? (
-            <p>Loading...</p>
+             <Loader />
           ) : products.length === 0 ? (
             <p>No products found</p>
           ) : (

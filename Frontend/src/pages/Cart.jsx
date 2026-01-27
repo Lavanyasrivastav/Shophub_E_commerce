@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { Trash2, Plus, Minus, ShoppingBag } from 'lucide-react';
 
+
 const Cart = () => {
   const { cart, removeFromCart, updateCartItem, cartTotal } = useCart();
 
