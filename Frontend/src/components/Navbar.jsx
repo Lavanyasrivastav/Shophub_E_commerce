@@ -1,10 +1,18 @@
 // frontend/src/components/Navbar.jsx
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ShoppingCart, Heart, User, Search, Menu, X, LogOut } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import { useCart } from '../context/CartContext';
-import ThemeToggle from './ThemeToggle';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  ShoppingCart,
+  Heart,
+  User,
+  Search,
+  Menu,
+  X,
+  LogOut,
+} from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -12,20 +20,20 @@ const Navbar = () => {
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
 
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
       navigate(`/?search=${searchQuery}`);
-      setSearchQuery('');
+      setSearchQuery("");
     }
   };
 
   const handleLogout = () => {
     logout();
     setIsDropdownOpen(false);
-    navigate('/');
+    navigate("/");
   };
 
   return (
@@ -35,13 +43,13 @@ const Navbar = () => {
           {/* Logo - YOUR CUSTOM LOGO */}
           <Link to="/" className="flex items-center space-x-3">
             {/* Your circular logo with the cosmic design */}
-            <img 
-              src="/images/logo.png" 
-              alt="ShopHub Logo" 
+            <img
+              src="/images/logo.png"
+              alt="ShopHub Logo"
               className="h-12 w-12 rounded-full object-cover shadow-md"
               onError={(e) => {
                 // Fallback if logo doesn't load
-                e.target.style.display = 'none';
+                e.target.style.display = "none";
               }}
             />
             <span className="text-2xl font-bold bg-gradient-to-r from-primary-600 to-secondary-500 bg-clip-text text-transparent">
@@ -50,7 +58,10 @@ const Navbar = () => {
           </Link>
 
           {/* Search Bar - Desktop */}
-          <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-xl mx-8">
+          <form
+            onSubmit={handleSearch}
+            className="hidden md:flex flex-1 max-w-xl mx-8"
+          >
             <div className="relative w-full">
               <input
                 type="text"
@@ -67,8 +78,8 @@ const Navbar = () => {
           <div className="hidden md:flex items-center space-x-4">
             <ThemeToggle />
 
-            <Link 
-              to="/wishlist" 
+            <Link
+              to="/wishlist"
               className="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
             >
               <Heart className="w-6 h-6 text-gray-700 dark:text-gray-300" />
@@ -79,8 +90,8 @@ const Navbar = () => {
               )}
             </Link>
 
-            <Link 
-              to="/cart" 
+            <Link
+              to="/cart"
               className="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
             >
               <ShoppingCart className="w-6 h-6 text-gray-700 dark:text-gray-300" />
@@ -92,30 +103,69 @@ const Navbar = () => {
             </Link>
 
             {user ? (
-              <div 
+              <div
                 className="relative"
                 onMouseEnter={() => setIsDropdownOpen(true)}
                 onMouseLeave={() => setIsDropdownOpen(false)}
               >
                 <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <User className="w-6 h-6 text-gray-700 dark:text-gray-300" />
-                  <span className="text-gray-700 dark:text-gray-300 font-medium">{user.name}</span>
+                  <span className="text-gray-700 dark:text-gray-300 font-medium">
+                    {user.name}
+                  </span>
                 </button>
-                
+
                 {isDropdownOpen && (
                   <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 rounded-lg shadow-lg py-2 transition-all">
-                    <Link 
-                      to="/profile" 
+                    <Link
+                      to="/profile"
                       className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
                       onClick={() => setIsDropdownOpen(false)}
                     >
                       My Profile
                     </Link>
-                    <Link 
-                      to="/orders" 
+                    <Link
+                      to="/orders"
                       className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
                       onClick={() => setIsDropdownOpen(false)}
                     >
+                      {user?.role === "admin" && (
+                        <>
+                          <div className="border-t border-gray-200 dark:border-gray-600 my-1"></div>
+
+                          <Link
+                            to="/admin"
+                            className="block px-4 py-2 text-blue-600 font-semibold hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
+                            onClick={() => setIsDropdownOpen(false)}
+                          >
+                            Admin Dashboard
+                          </Link>
+
+                          <Link
+                            to="/admin/products"
+                            className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
+                            onClick={() => setIsDropdownOpen(false)}
+                          >
+                            Manage Products
+                          </Link>
+
+                          <Link
+                            to="/admin/orders"
+                            className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
+                            onClick={() => setIsDropdownOpen(false)}
+                          >
+                            Manage Orders
+                          </Link>
+
+                          <Link
+                            to="/admin/users"
+                            className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
+                            onClick={() => setIsDropdownOpen(false)}
+                          >
+                            Manage Users
+                          </Link>
+                        </>
+                      )}
                       My Orders
                     </Link>
                     <button
@@ -185,16 +235,20 @@ const Navbar = () => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 <Heart className="w-5 h-5 text-gray-700 dark:text-gray-300" />
-                <span className="text-gray-700 dark:text-gray-300">Wishlist ({wishlist.length})</span>
+                <span className="text-gray-700 dark:text-gray-300">
+                  Wishlist ({wishlist.length})
+                </span>
               </Link>
-              
+
               <Link
                 to="/cart"
                 className="flex items-center space-x-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
                 onClick={() => setIsMenuOpen(false)}
               >
                 <ShoppingCart className="w-5 h-5 text-gray-700 dark:text-gray-300" />
-                <span className="text-gray-700 dark:text-gray-300">Cart ({cart.length})</span>
+                <span className="text-gray-700 dark:text-gray-300">
+                  Cart ({cart.length})
+                </span>
               </Link>
 
               {user ? (
@@ -220,6 +274,41 @@ const Navbar = () => {
                     }}
                     className="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-red-600 dark:text-red-400"
                   >
+                    {user?.role === "admin" && (
+                      <>
+                        <Link
+                          to="/admin"
+                          className="block px-4 py-3 bg-blue-600 text-white rounded-lg"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Admin Dashboard
+                        </Link>
+
+                        <Link
+                          to="/admin/products"
+                          className="block px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-gray-700 dark:text-gray-300"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Manage Products
+                        </Link>
+
+                        <Link
+                          to="/admin/orders"
+                          className="block px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-gray-700 dark:text-gray-300"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Manage Orders
+                        </Link>
+
+                        <Link
+                          to="/admin/users"
+                          className="block px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg text-gray-700 dark:text-gray-300"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Manage Users
+                        </Link>
+                      </>
+                    )}
                     Logout
                   </button>
                 </>

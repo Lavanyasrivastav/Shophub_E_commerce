@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://shophub-e-commerce-lfqo.onrender.com/api',
+  baseURL: 'http://localhost:5000/api',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -29,12 +29,10 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem('token');
-      // Only redirect if not already on login page to prevent redirect loops
-      if (window.location.pathname !== '/login' && window.location.pathname !== '/register') {
-        window.location.href = '/login';
-      }
+      console.log("401 ERROR FROM:", error.config?.url);
+      console.log("FULL ERROR:", error.response?.data);
     }
+
     return Promise.reject(error);
   }
 );

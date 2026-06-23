@@ -33,7 +33,7 @@ const ProductDetails = () => {
 
   const fetchProduct = async () => {
     try {
-      const { data } = await api.get(`/products/₹{id}`);
+      const { data } = await api.get(`/products/${id}`);
       setProduct(data);
     } catch (error) {
       toast.error("Failed to load product");
@@ -170,7 +170,7 @@ const ProductDetails = () => {
                 className={`
                   p-3 rounded-lg border transition-all duration-300
                   hover:scale-110 active:scale-95
-                  ₹{
+                  ${
                     isInWishlist(product._id)
                       ? "bg-red-500 text-white border-red-500"
                       : "bg-white border-gray-300"

@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { admin } = require('../middleware/auth');
 const { protect } = require('../middleware/auth');
 const {
   addToCart,
@@ -10,7 +11,8 @@ const {
   removeFromWishlist,
   getWishlist,
   updateProfile,
-  getRecommendations
+  getRecommendations,
+  getAllUsers
 } = require('../controllers/userController');
 
 // Cart Routes
@@ -30,6 +32,8 @@ router.put('/profile', protect, updateProfile);
 //recommendations
 // Recommendations
 router.get('/recommendations', protect, getRecommendations);
+
+router.get('/all', protect, admin, getAllUsers);
 
 
 module.exports = router;
